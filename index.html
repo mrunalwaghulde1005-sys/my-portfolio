@@ -25,84 +25,9 @@
     <script src="script.js" defer></script>
 </head>
 
-<body>
+<body id="top" data-page="home">
 
-    <!-- ================= NAVIGATION BAR ================= -->
-
-    <header class="site-header">
-
-        <nav class="navbar container" aria-label="Main navigation">
-
-            <a class="brand" href="#home">
-                <img class="brand-photo"
-                    src="assets/passport-photo.png"
-                    alt="Mrunal Waghulde">
-            </a>
-
-            <!-- Mobile Menu Button -->
-            <button class="menu-toggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="nav-menu">
-
-                <span></span>
-                <span></span>
-                <span></span>
-
-            </button>
-
-            <!-- Navigation Links -->
-            <ul class="nav-menu" id="nav-menu">
-
-                <li>
-                    <a class="nav-link active" href="#home">Home</a>
-                </li>
-
-                <li>
-                    <a class="nav-link" href="#about">About</a>
-                </li>
-
-                <li>
-                    <a class="nav-link" href="#experience">Experience</a>
-                </li>
-
-                <li>
-                    <a class="nav-link" href="#projects">Projects</a>
-                </li>
-
-                <li>
-                    <a class="nav-link" href="#education">Education</a>
-                </li>
-
-                <li>
-                    <a class="nav-link" href="#certificates">Certificates</a>
-                </li>
-
-                <li>
-                    <a class="nav-link" href="#achievements">Achievements</a>
-                </li>
-
-                <li>
-                    <button class="theme-toggle"
-                        type="button"
-                        aria-label="Switch to dark mode"
-                        title="Switch theme">
-                        <span class="theme-icon" aria-hidden="true">☾</span>
-                    </button>
-                </li>
-
-                <li>
-                    <a class="nav-contact" href="#contact">
-                        Contact me <span>↗</span>
-                    </a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-    </header>
+    <header class="site-header" data-site-header></header>
 
 
     <main>
@@ -110,93 +35,42 @@
         <!-- ================= HOME SECTION ================= -->
 
         <section class="hero section container" id="home">
-
             <div class="hero-content">
-
-                <p class="eyebrow">
-                    <span class="eyebrow-dot"></span>
-                    Hello, welcome to my portfolio
-                </p>
-
-                <h1>
-                    Hi, I'm
-                    <span>Mrunal Waghulde</span>
-                </h1>
-
-                <h2 class="typing-heading" aria-label="MCA Student and IT Intern">
-                    <span class="typing-text"
-                        data-words="MCA Student|IT Intern|Cloud Computing Learner"
-                        aria-hidden="true">MCA Student</span>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> MCA student · IT intern at QLOAX</p>
+                <h1>Curiosity, meet <span>code.</span></h1>
+                <h2 class="typing-heading" aria-label="Developer in progress">
+                    <span class="typing-text" data-words="Developer in progress|Building with purpose|Always learning">Developer in progress</span>
                 </h2>
-
                 <p class="hero-description">
-                    I am an MCA student and IT Intern at QLOAX.
-                    I am interested in building useful digital
-                    experiences and exploring web development,
-                    software development, cloud computing,
-                    automation and DevOps.
+                    I’m Mrunal Waghulde. I turn a growing interest in software into hands-on work —
+                    from an AI-based student performance analyzer to a support ticket application.
+                    This is where I share what I’m learning and how I’m building.
                 </p>
-
                 <div class="hero-actions">
-
-                    <a class="button button-primary" href="#projects">
-                        Explore my work <span>↗</span>
-                    </a>
-
-                    <a class="button button-secondary" href="#contact">
-                        Get in touch
-                    </a>
-
+                    <a class="button button-primary" href="projects.html">Explore my projects <span>↗</span></a>
+                    <a class="button button-secondary" href="about.html">A little about me</a>
                 </div>
-
                 <div class="hero-meta">
-
                     <span class="meta-line"></span>
-
-                    <span>
-                        Learning, building and growing every day.
-                    </span>
-
+                    <span>Open to learning, collaboration and new opportunities.</span>
                 </div>
-
             </div>
-
-
-            <!-- Decorative Hero Illustration -->
-
-            <div class="hero-art" aria-label="Mrunal Waghulde portrait">
-
-                <div class="art-glow"></div>
-
-                <div class="art-card">
-
-                    <div class="art-top">
-                        <span>PORTFOLIO / 2026</span>
-                        <span class="art-status"></span>
-                    </div>
-
-                    <img class="art-initials"
-                        src="assets/passport-photo.png"
-                        alt="Mrunal Waghulde">
-
-                    <div class="art-bottom">
-                        <span>DEVELOPMENT</span>
-                        <span>✳</span>
-                        <span>LEARNING</span>
-                    </div>
-
+            <div class="hero-art" aria-label="Portrait of Mrunal Waghulde">
+                <div class="hero-orbit hero-orbit-one"></div>
+                <div class="hero-orbit hero-orbit-two"></div>
+                <div class="hero-photo-wrap">
+                    <img class="hero-photo" src="assets/passport-photo.png" alt="Mrunal Waghulde">
+                    <span class="photo-caption">Mrunal Waghulde <span>↗</span></span>
                 </div>
-
-                <div class="floating-chip chip-one">
-                    Curious mind ✦
-                </div>
-
-                <div class="floating-chip chip-two">
-                    Build · Learn · Grow
-                </div>
-
+                <div class="hero-float hero-float-top"><span class="float-icon">✳</span><span><strong>Build</strong><small>Ideas into projects</small></span></div>
+                <div class="hero-float hero-float-bottom"><span class="float-icon float-icon-green">↗</span><span><strong>Grow</strong><small>One step at a time</small></span></div>
             </div>
-
+            <div class="hero-stats" aria-label="Portfolio highlights">
+                <a href="experience.html"><span class="stat-number">01</span><span class="stat-label">IT internship</span><span class="stat-arrow">↗</span></a>
+                <a href="projects.html"><span class="stat-number">02</span><span class="stat-label">Featured projects</span><span class="stat-arrow">↗</span></a>
+                <a href="education.html"><span class="stat-number">MCA</span><span class="stat-label">Currently studying</span><span class="stat-arrow">↗</span></a>
+                <span class="stat-note">A portfolio in progress.<br>So is the developer.</span>
+            </div>
         </section>
 
 
@@ -377,30 +251,7 @@
                         <div class="project-visual project-visual-analyzer" aria-hidden="true">
 
                             <div class="project-icon project-icon-app">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    width="52" height="52"
-                                    viewBox="0 0 128 128"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true">
-
-                                    <path d="M64 35V112"></path>
-                                    <path d="M64 35C51 21 31 17 15 18v94c17-1 35 2 49 16"></path>
-                                    <path d="M64 35c13-14 33-18 49-17v94c-17-1-35 2-49 16"></path>
-                                    <path d="M15 18H7v94h15"></path>
-                                    <path d="M113 18h8v94h-15"></path>
-
-                                    <rect x="38" y="45" width="52" height="52" rx="5"></rect>
-                                    <path d="M48 45V36M64 45V36M80 45V36"></path>
-                                    <path d="M48 97v9M64 97v9M80 97v9"></path>
-                                    <path d="M38 55H29M38 71H29M38 87H29"></path>
-                                    <path d="M90 55h9M90 71h9M90 87h9"></path>
-                                    <path d="M49 85l8-25 8 25M52 76h10M76 60v25"></path>
-
-                                </svg>
+                                <img class="performance-analyzer-home-logo" src="assets/performance-analyzer-logo.png" alt="">
                             </div>
 
                             <div class="project-image-overlay">
@@ -431,6 +282,12 @@
                         </div>
 
                         <div class="project-actions">
+                            <a class="button button-primary"
+                                href="https://ai-based-student-performance-analyzer-9z5bkb6jg.vercel.app/"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                Open live project <span>↗</span>
+                            </a>
                             <a class="button button-secondary"
                                 href="https://github.com/mrunalwaghulde1005-sys/AI-Based-Student-Performance-Analyzer"
                                 target="_blank"
@@ -453,23 +310,7 @@
                         <div class="project-visual project-visual-support" aria-hidden="true">
 
                             <div class="project-icon project-icon-app">
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                    width="52" height="52"
-                                    viewBox="0 0 128 128"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="6"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    aria-hidden="true">
-
-                                    <path d="M25 55v-4a39 39 0 0 1 78 0v4"></path>
-                                    <path d="M25 55h12v29H25a10 10 0 0 1-10-10V65a10 10 0 0 1 10-10Z"></path>
-                                    <path d="M103 55H91v29h12a10 10 0 0 0 10-10V65a10 10 0 0 0-10-10Z"></path>
-                                    <path d="M91 84c-4 15-14 20-28 20"></path>
-                                    <rect x="52" y="99" width="24" height="10" rx="5"></rect>
-
-                                </svg>
+                                <img class="supportdesk-home-logo" src="assets/supportdesk-logo.png" alt="">
                             </div>
 
                             <div class="project-image-overlay">
@@ -920,29 +761,7 @@
 
     <!-- ================= FOOTER ================= -->
 
-    <footer class="footer">
-
-        <div class="container footer-inner">
-
-            <a class="brand footer-brand" href="#home">
-                <img class="brand-photo"
-                    src="assets/passport-photo.png"
-                    alt="Mrunal Waghulde">
-            </a>
-
-            <p>
-                © <span id="year"></span>
-                Mrunal Waghulde.
-                Built with HTML, CSS &amp; JavaScript.
-            </p>
-
-            <a href="#home" class="back-top">
-                Back to top ↑
-            </a>
-
-        </div>
-
-    </footer>
+    <footer class="footer" data-site-footer></footer>
 
 </body>
 </html>

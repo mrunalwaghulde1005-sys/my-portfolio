@@ -4,6 +4,58 @@
    JavaScript Functionality
 ========================================= */
 
+const navigationPages = [
+    ["home", "Home", "index.html"],
+    ["about", "About", "about.html"],
+    ["experience", "Experience", "experience.html"],
+    ["projects", "Projects", "projects.html"],
+    ["education", "Education", "education.html"],
+    ["certificates", "Certificates", "certificates.html"],
+    ["achievements", "Achievements", "achievements.html"],
+    ["contact", "Contact", "contact.html"]
+];
+
+const currentPage = document.body.dataset.page || "home";
+const activePage = currentPage.startsWith("project-") ? "projects" : currentPage;
+const siteHeader = document.querySelector("[data-site-header]");
+
+if (siteHeader) {
+    const links = navigationPages.map(function ([page, label, href]) {
+        const active = page === activePage;
+        const classes = page === "contact" ? "nav-contact" : "nav-link";
+        const current = active ? ' aria-current="page"' : "";
+        const arrow = page === "contact" ? " <span>↗</span>" : "";
+
+        return `<li><a class="${classes}${active && page !== "contact" ? " active" : ""}" href="${href}"${current}>${label}${arrow}</a></li>`;
+    }).join("");
+
+    siteHeader.innerHTML = `
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Mrunal Waghulde, home">
+                <img class="brand-photo" src="assets/passport-photo.png" alt="">
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                ${links}
+                <li><button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme"><span class="theme-icon" aria-hidden="true">☾</span></button></li>
+            </ul>
+        </nav>`;
+}
+
+const siteFooter = document.querySelector("[data-site-footer]");
+
+if (siteFooter) {
+    siteFooter.innerHTML = `
+        <div class="container footer-inner">
+            <a class="brand footer-brand" href="index.html" aria-label="Mrunal Waghulde, home">
+                <img class="brand-photo" src="assets/passport-photo.png" alt="">
+            </a>
+            <p>© <span id="year"></span> Mrunal Waghulde. Built with HTML, CSS &amp; JavaScript.</p>
+            <a href="#top" class="back-top">Back to top ↑</a>
+        </div>`;
+}
 
 /* =========================================
    1. MOBILE NAVIGATION MENU
@@ -277,9 +329,15 @@ if (typingText && !prefersReducedMotion.matches) {
 if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
 
     const revealElements = document.querySelectorAll(
-        ".section-heading, .two-column, .experience-card, .project-card, " +
-        ".education-item, .certificate-card, .achievement-card, " +
-        ".technology-panel, .contact-panel"
+        ".page-hero, .case-hero, .section-heading, .two-column, .about-story, " +
+        ".experience-card, .experience-feature, .experience-detail-grid > div, " +
+        ".principle-card, .project-card, .project-feature, .education-item, " +
+        ".education-path-item, .education-note, .certificate-card, " +
+        ".achievement-card, .achievement-detail, .technology-panel, " +
+        ".skill-progress-list li, .interest-list span, .contact-panel, " +
+        ".contact-page, .contact-links a, .case-overview, .case-section, " +
+        ".case-facts > div, .workflow-steps > div, .project-method, " +
+        ".about-next, .case-next"
     );
 
     const revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -318,32 +376,97 @@ const finePointer = window.matchMedia(
 
 if (finePointer.matches && !prefersReducedMotion.matches) {
 
-    const tiltCards = document.querySelectorAll(
-        ".project-card, .certificate-card, .achievement-card"
+    const pointerGlowSurfaces = document.querySelectorAll(
+        ".hero, .page-hero, .case-hero"
     );
 
-    tiltCards.forEach(function (card) {
+    pointerGlowSurfaces.forEach(function (surface) {
+        let pointerFrame = 0;
+        let pointerX = 0;
+        let pointerY = 0;
 
-        card.addEventListener("pointermove", function (event) {
-
+        surface.addEventListener("pointermove", function (event) {
             if (event.pointerType !== "mouse") {
                 return;
             }
 
-            const bounds = card.getBoundingClientRect();
-            const horizontalPosition =
-                (event.clientX - bounds.left) / bounds.width;
-            const verticalPosition =
-                (event.clientY - bounds.top) / bounds.height;
-            const rotateY = (horizontalPosition - 0.5) * 8;
-            const rotateX = (0.5 - verticalPosition) * 8;
+            pointerX = event.clientX;
+            pointerY = event.clientY;
 
-            card.style.transform =
-                `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+            if (pointerFrame) {
+                return;
+            }
+
+            pointerFrame = window.requestAnimationFrame(function () {
+                const bounds = surface.getBoundingClientRect();
+                const horizontalPosition =
+                    Math.max(0, Math.min(100, ((pointerX - bounds.left) / bounds.width) * 100));
+                const verticalPosition =
+                    Math.max(0, Math.min(100, ((pointerY - bounds.top) / bounds.height) * 100));
+
+                surface.style.setProperty("--pointer-x", `${horizontalPosition}%`);
+                surface.style.setProperty("--pointer-y", `${verticalPosition}%`);
+                surface.classList.add("has-pointer-glow");
+                pointerFrame = 0;
+            });
+        });
+
+        surface.addEventListener("pointerleave", function () {
+            if (pointerFrame) {
+                window.cancelAnimationFrame(pointerFrame);
+                pointerFrame = 0;
+            }
+
+            surface.classList.remove("has-pointer-glow");
+        });
+    });
+
+    const tiltCards = document.querySelectorAll(
+        ".experience-card, .experience-feature, .principle-card, .project-card, " +
+        ".project-feature, .education-item, .education-path-item, " +
+        ".certificate-card, .achievement-card, .achievement-detail, " +
+        ".technology-panel, .workflow-steps > div, .contact-links a"
+    );
+
+    tiltCards.forEach(function (card) {
+        let pointerFrame = 0;
+        let pointerX = 0;
+        let pointerY = 0;
+
+        card.addEventListener("pointermove", function (event) {
+            if (event.pointerType !== "mouse") {
+                return;
+            }
+
+            pointerX = event.clientX;
+            pointerY = event.clientY;
+
+            if (pointerFrame) {
+                return;
+            }
+
+            pointerFrame = window.requestAnimationFrame(function () {
+                const bounds = card.getBoundingClientRect();
+                const horizontalPosition =
+                    (pointerX - bounds.left) / bounds.width;
+                const verticalPosition =
+                    (pointerY - bounds.top) / bounds.height;
+                const rotateY = (horizontalPosition - 0.5) * 6;
+                const rotateX = (0.5 - verticalPosition) * 6;
+
+                card.style.transform =
+                    `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+                pointerFrame = 0;
+            });
 
         });
 
         card.addEventListener("pointerleave", function () {
+            if (pointerFrame) {
+                window.cancelAnimationFrame(pointerFrame);
+                pointerFrame = 0;
+            }
+
             card.style.transform = "";
         });
 
