@@ -3004,11 +3004,21 @@ button:focus-visible {
         }
 
         .project-feature {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
 
         .project-feature-visual {
+            min-width: 0;
             min-height: 240px;
+        }
+
+        .project-feature-visual.project-feature-screenshot {
+            min-height: 0;
+        }
+
+        .project-feature:hover .project-feature-screenshot img,
+        .project-feature:focus-within .project-feature-screenshot img {
+            transform: none;
         }
 
         .project-feature-copy .project-repo-link,
