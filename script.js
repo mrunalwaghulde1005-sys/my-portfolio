@@ -33,6 +33,7 @@ if (siteHeader) {
         <nav class="navbar container" aria-label="Main navigation">
             <a class="brand" href="index.html" aria-label="Mrunal Waghulde, home">
                 <img class="brand-photo" src="assets/passport-photo.png" alt="">
+                <span class="brand-name">Mrunal Waghulde</span>
             </a>
             <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
                 <span></span><span></span><span></span>
